@@ -1,6 +1,6 @@
 <h1>ExpNo 1 :Developing AI Agent with PEAS Description</h1>
-<h3>Name: Saravanan N</h3>
-<h3>Register Number/Staff Id: TSML006</h3>
+<h3>Name: Rithika M</h3>
+<h3>Register Number: 212224220081/h3>
 
 
 <h3>AIM:</h3>
@@ -29,7 +29,7 @@
   </tr>
 </table>
 <hr>
-<H3>DESIGN STEPS</H3>
+<H3>DESIGN STEPS</H3>Program:
 <h3>STEP 1:Identifying the input:</h3>
 <p>Temperature from patients, Location.</p>
 <h3>STEP 2:Identifying the output:</h3>
@@ -40,3 +40,68 @@
 <p>Treat unhealthy patients in each room. And check for the unhealthy patients in random room</p>
 <h3>STEP 5:</h3>
 <p>Measure the performance parameters: For each treatment performance incremented, for each movement performance decremented</p>
+<h4>Program:</h4>
+
+```
+import random
+import time
+
+class HealthMonitoringAgent:
+    def __init__(self, patient_data, sensors, actuators):
+        self.patient_data = patient_data
+        self.sensors = sensors
+        self.actuators = actuators
+        print(f"Monitoring health for patient: {self.patient_data['name']}")
+    def monitor_health(self):
+
+
+        while True:
+            current_health_state = self.sensors.get_health_state()
+            action = self.choose_action(current_health_state)
+
+            print("Current Health State:", current_health_state)
+            self.actuators.perform_action(action)
+
+            if action == "No specific action needed":
+                print("Patient is stable. Monitoring stopped.")
+                break
+
+            time.sleep(1)  # wait for 1 second before next reading
+
+    def choose_action(self, current_health_state):
+        if current_health_state['heart_rate'] > 120:
+            return "Alert healthcare provider: High heart rate detected"
+        elif current_health_state['blood_pressure'] > 140:
+            return "Alert healthcare provider: High blood pressure detected"
+        elif current_health_state['temperature'] > 38:
+            return "Recommend rest and monitor temperature"
+        else:
+            return "No specific action needed"
+
+class HealthSensors:
+    def get_health_state(self):
+        return {
+            'heart_rate': random.randint(60, 150),
+            'blood_pressure': random.randint(90, 160),
+            'temperature': round(random.uniform(36.0, 38.5), 1)
+        }
+
+class HealthActuators:
+    def perform_action(self, action):
+        print("Action:", action)
+
+if __name__ == "__main__":
+    patient_data = {'patient_id': 123, 'name': 'John Doe', 'age': 35}
+
+    sensors = HealthSensors()
+    actuators = HealthActuators()
+
+    agent = HealthMonitoringAgent(patient_data, sensors, actuators)
+    agent.monitor_health()
+```
+<h5>Output</h5>
+<img width="843" height="355" alt="image" src="https://github.com/user-attachments/assets/c8dc27b8-7b5d-4d89-a145-9b634f788cc8" />
+
+<h6>Resuly:</h6>
+      Thus found the PEAS description for the given AI problem and develop an AI agent.
+      
